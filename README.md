@@ -1,5 +1,7 @@
 # 回声信箱 Echo Mailbox 🌟
 
+[中文](README.md) | [English](README-EN.md)
+
 一个温暖的匿名分享平台，让每个心事都能得到回应。
 
 ## 🚀 项目特色
