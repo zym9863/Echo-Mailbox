@@ -1,0 +1,66 @@
+# Docker 忽略文件
+# 防止不必要的文件被复制到Docker镜像中
+
+# Node.js
+frontend/node_modules/
+frontend/.pnpm-debug.log*
+frontend/.pnpm-error.log*
+
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+backend/.Python
+backend/env/
+backend/venv/
+backend/ENV/
+backend/env.bak/
+backend/venv.bak/
+backend/.venv/
+backend/.pytest_cache/
+backend/instance/*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# 日志文件
+*.log
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 文档
+README.md
+*.md
+
+# 临时文件
+*.tmp
+*.temp

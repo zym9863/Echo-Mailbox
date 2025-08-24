@@ -1,0 +1,35 @@
+# 回声信箱 Docker Compose 配置文件
+# 用于开发和生产环境的容器编排
+
+version: '3.8'
+
+services:
+  echo-mailbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - PORT=5000
+    volumes:
+      # 数据库文件持久化
+      - echo_mailbox_data:/app/backend/instance
+    restart: unless-stopped
+    networks:
+      - echo_mailbox_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  echo_mailbox_data:
+    driver: local
+
+networks:
+  echo_mailbox_network:
+    driver: bridge

@@ -9,7 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "solid-js": "^1.9.8"
+    "solid-js": "^1.9.8",
+    "@solidjs/router": "^0.15.3",
+    "@emotion/css": "^11.13.4"
   },
   "devDependencies": {
     "typescript": "~5.8.3",
