@@ -147,17 +147,60 @@ const EchoSection = (props: EchoSectionProps) => {
 
 // 样式定义
 const containerStyle = css`
-  background: #f8f9ff;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 15px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #fff5f7 50%, #f0f4ff 100%);
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(102, 126, 234, 0.1);
+
+  /* 添加装饰性背景图案 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(255, 107, 107, 0.05) 0%, transparent 50%);
+    animation: float 15s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(-10px, -10px) rotate(120deg); }
+    66% { transform: translate(15px, 15px) rotate(240deg); }
+  }
 `
 
 const titleStyle = css`
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
   color: #4a5568;
-  margin: 0 0 15px 0;
+  margin: 0 0 20px 0;
+  text-align: center;
+  position: relative;
+
+  /* 添加装饰性下划线 */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #ff6b6b);
+    border-radius: 2px;
+  }
 `
 
 const echoesListStyle = css`
@@ -174,25 +217,82 @@ const emptyStateStyle = css`
 `
 
 const echoItemStyle = css`
-  background: white;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 8px 0;
-  border-left: 3px solid #667eea;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin: 12px 0;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06),
+              0 2px 4px rgba(102, 126, 234, 0.04);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  /* 添加装饰性渐变边框 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.03), rgba(255, 107, 107, 0.02));
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08),
+                0 4px 8px rgba(102, 126, 234, 0.06);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  /* 添加装饰性元素 */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(45deg, #667eea, #ff6b6b);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
 `
 
 const echoContentStyle = css`
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
   color: #2d3748;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   word-break: break-word;
+  font-weight: 400;
+
+  /* 添加首字母装饰 */
+  &::first-letter {
+    font-weight: 600;
+    color: #667eea;
+  }
 `
 
 const echoTimeStyle = css`
   font-size: 12px;
   color: #a0aec0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &::before {
+    content: '🕒';
+    font-size: 11px;
+  }
 `
 
 const formStyle = css`
@@ -207,57 +307,112 @@ const inputContainerStyle = css`
 
 const textareaStyle = css`
   width: 100%;
-  padding: 12px;
+  padding: 15px;
   border: 2px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.5;
   resize: vertical;
-  min-height: 80px;
-  transition: border-color 0.2s ease;
-  
+  min-height: 90px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+
   &:focus {
     outline: none;
     border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
   }
-  
+
   &::placeholder {
     color: #a0aec0;
+    font-style: italic;
+  }
+
+  /* 响应式调整 */
+  @media (max-width: 768px) {
+    min-height: 80px;
+    padding: 12px;
   }
 `
 
 const charCountStyle = css`
   position: absolute;
-  bottom: 8px;
-  right: 12px;
+  bottom: 10px;
+  right: 14px;
   font-size: 12px;
   color: #a0aec0;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 2px 4px;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  backdrop-filter: blur(5px);
 `
 
 const submitButtonStyle = css`
-  background: linear-gradient(45deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff6b6b 100%);
+  background-size: 200% 200%;
   border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
+  border-radius: 12px;
+  padding: 12px 24px;
   color: white;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   align-self: flex-end;
-  
-  &:hover:not(:disabled) {
-    background: linear-gradient(45deg, #5a67d8, #6b46c1);
-    transform: translateY(-1px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  animation: gradientShift 4s ease-in-out infinite;
+
+  /* 添加光泽效果 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
   }
-  
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 50%, #ff4757 100%);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0px) scale(1.01);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    animation: none;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 响应式调整 */
+  @media (max-width: 768px) {
+    padding: 10px 20px;
+    font-size: 13px;
   }
 `
 

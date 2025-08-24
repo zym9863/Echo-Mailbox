@@ -100,33 +100,110 @@ const PostForm = () => {
 
 // 样式定义
 const containerStyle = css`
-  padding: 20px;
-  max-width: 600px;
+  padding: 30px 20px;
+  max-width: 650px;
   margin: 0 auto;
+  position: relative;
+
+  /* 添加装饰性光晕效果 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+  }
 `
 
 const cardStyle = css`
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 20px;
-  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff6b6b 100%);
+  background-size: 200% 200%;
+  border-radius: 25px;
+  padding: 35px;
   color: white;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(255, 255, 255, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 8s ease-in-out infinite;
+
+  /* 添加装饰性内部阴影 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.05) 100%);
+    border-radius: 25px;
+    pointer-events: none;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 响应式调整 */
+  @media (max-width: 768px) {
+    padding: 25px;
+    border-radius: 20px;
+  }
 `
 
 const titleStyle = css`
-  font-size: 28px;
-  font-weight: bold;
-  margin: 0 0 10px 0;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 15px 0;
   text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+
+  /* 添加装饰性图标 */
+  &::before {
+    content: '💌';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -35px;
+    font-size: 24px;
+    opacity: 0.8;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+  }
 `
 
 const subtitleStyle = css`
-  font-size: 16px;
-  opacity: 0.9;
+  font-size: 17px;
+  opacity: 0.95;
   text-align: center;
-  margin: 0 0 25px 0;
-  line-height: 1.5;
+  margin: 0 0 30px 0;
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
 `
 
 const formStyle = css`
@@ -141,26 +218,48 @@ const textareaContainerStyle = css`
 
 const textareaStyle = css`
   width: 100%;
-  min-height: 120px;
-  padding: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
+  min-height: 130px;
+  padding: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.15);
   color: white;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   resize: vertical;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   font-family: inherit;
-  
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+
   &::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
   }
-  
+
   &:focus {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.6);
-    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* 添加装饰性边框动画 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+  }
+
+  &:focus::before {
+    left: 100%;
   }
 `
 
@@ -177,25 +276,63 @@ const hintStyle = css`
 `
 
 const submitButtonStyle = css`
-  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 50%, #ff4757 100%);
+  background-size: 200% 200%;
   border: none;
-  border-radius: 12px;
-  padding: 15px 30px;
+  border-radius: 15px;
+  padding: 18px 35px;
   color: white;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
-  
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+  animation: gradientShift 4s ease-in-out infinite;
+
+  /* 添加光泽效果 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
   }
-  
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(255, 107, 107, 0.5);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  }
+
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    animation: none;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 响应式调整 */
+  @media (max-width: 768px) {
+    padding: 15px 25px;
+    font-size: 16px;
   }
 `
 

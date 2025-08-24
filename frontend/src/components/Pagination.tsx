@@ -97,25 +97,61 @@ const containerStyle = css`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  padding: 30px 20px;
+  gap: 8px;
+  padding: 35px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin: 30px auto;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.1);
 `
 
 const buttonStyle = css`
-  background: white;
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
   border: 2px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 8px 16px;
+  border-radius: 12px;
+  padding: 10px 18px;
   color: #4a5568;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* 添加装饰性边框 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea, #ff6b6b);
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
   &:hover:not(:disabled) {
     border-color: #667eea;
     color: #667eea;
     background: #f7fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+
+    &::before {
+      opacity: 0.1;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   }
 `
 
@@ -137,33 +173,73 @@ const pagesStyle = css`
 `
 
 const pageButtonStyle = css`
-  background: white;
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
   border: 2px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 10px;
+  padding: 8px 14px;
   color: #4a5568;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  min-width: 40px;
-  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 44px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* 添加装饰性光晕 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    z-index: -1;
+  }
+
   &:hover {
     border-color: #667eea;
     color: #667eea;
     background: #f7fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+
+    &::before {
+      width: 120%;
+      height: 120%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   }
 `
 
 const activePageStyle = css`
-  background: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff6b6b 100%);
+  background-size: 200% 200%;
   border-color: #667eea;
   color: white;
-  
+  animation: gradientShift 4s ease-in-out infinite;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+
   &:hover {
-    background: #5a67d8;
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 50%, #ff4757 100%);
     border-color: #5a67d8;
     color: white;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 `
 
